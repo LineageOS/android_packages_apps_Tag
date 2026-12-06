@@ -64,7 +64,8 @@ public class TagViewer extends ComponentActivity implements OnClickListener {
         String action = intent.getAction();
         if (NfcAdapter.ACTION_TAG_DISCOVERED.equals(action)
                 || NfcAdapter.ACTION_TECH_DISCOVERED.equals(action)) {
-            Parcelable[] rawMsgs = intent.getParcelableArrayExtra(NfcAdapter.EXTRA_NDEF_MESSAGES);
+            Parcelable[] rawMsgs = androidx.core.content.IntentCompat.getParcelableArrayExtra(
+                    intent, NfcAdapter.EXTRA_NDEF_MESSAGES, NdefMessage.class);
             NdefMessage msg = null;
             if (rawMsgs != null && rawMsgs.length > 0) {
                 msg = (NdefMessage) rawMsgs[0];
